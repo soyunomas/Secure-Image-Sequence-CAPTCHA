@@ -1,177 +1,176 @@
-
 # Secure Image Sequence CAPTCHA
 
-[![License: GPL v2 or later](https://img.shields.io/badge/License-GPL%20v2%20or%20later-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![Stable tag](https://img.shields.io/badge/Stable%20tag-1.5.0-brightgreen.svg)](https://github.com/Soyunomas/Secure-Image-Sequence-CAPTCHA/releases/tag/1.5.0)
-[![Requires WordPress](https://img.shields.io/badge/Requires%20WordPress-5.8+-blue.svg)](https://wordpress.org/download/)
-[![Tested up to WordPress](https://img.shields.io/badge/Tested%20up%20to%20WordPress-6.8-blue.svg)](https://wordpress.org/download/)
-[![Requires PHP](https://img.shields.io/badge/Requires%20PHP-7.4+-blue.svg)](https://www.php.net/releases/)
+Plugin de WordPress que protege comentarios, inicio de sesión y registro mediante desafíos visuales de secuencia, de un solo uso y vinculados a una sesión anónima.
 
-Protege tus formularios de comentarios, inicio de sesión y registro de WordPress contra bots con un CAPTCHA de secuencia de imágenes seguro, intuitivo y reforzado contra ataques de fuerza bruta.
+## Estado de la versión 1.6.0
 
----
+| Característica | Estado |
+|---|---|
+| Imágenes incluidas | 40 PNG de 256 × 256 píxeles |
+| Categorías | Animales, frutas, objetos y vehículos |
+| Imágenes por categoría | 10 |
+| Candidatas visibles | 9 en una cuadrícula 3 × 3 |
+| Secuencia solicitada | 4 imágenes ordenadas y sin duplicados |
+| Idiomas | Inglés, español, alemán y francés |
+| WordPress mínimo | 5.8 |
+| PHP mínimo | 7.4 |
 
-## Descripción
+La versión 1.6.0 reúne el endurecimiento de seguridad realizado sobre la 1.5.0 y las mejoras posteriores de imágenes, accesibilidad e internacionalización. Se mantiene el número de versión 1.6.0.
 
-Secure Image Sequence CAPTCHA mejora la seguridad de tu sitio web añadiendo una defensa de varias capas. La primera línea es un desafío CAPTCHA intuitivo donde los usuarios hacen clic en imágenes en el orden correcto. La segunda, y más importante, es una robusta **protección contra ataques de fuerza bruta** que bloquea las IPs de los atacantes.
+## Formularios protegidos
 
-Este plugin ha sido diseñado con una mentalidad de **seguridad primero**, priorizando la protección del acceso a tu sitio sobre todo lo demás.
+Desde **Ajustes → Image Sequence CAPTCHA** se puede activar la protección de forma independiente para:
 
-### Funcionalidades Clave de Seguridad
+- Comentarios.
+- Inicio de sesión.
+- Registro de usuarios.
 
-*   🛡️ **Protección contra Fuerza Bruta (Login Lockdown):** Bloquea temporalmente las direcciones IP que intentan repetidamente iniciar sesión sin éxito, neutralizando los ataques de diccionario y de adivinación de contraseñas.
-*   🕵️ **Detección de IP Segura:** La lógica de bloqueo de IP ha sido reforzada para prevenir que los atacantes la eludan falsificando cabeceras HTTP (IP Spoofing), asegurando que la protección funcione incluso detrás de un proxy o CDN como Cloudflare.
-*   🔒 **Soluciones Hasheadas:** Las secuencias correctas del CAPTCHA se almacenan como hashes criptográficos en la base de datos, no en texto plano. Incluso si la base de datos se viera comprometida por otra vía, las soluciones del CAPTCHA permanecerían seguras.
-*   🔐 **IDs Temporales:** Cada imagen del CAPTCHA utiliza un ID temporal único y criptográficamente seguro para cada desafío, haciendo imposible predecir o reutilizar soluciones.
-*   🚫 **Defensa CSRF y Anti-Repetición:** Cada envío de CAPTCHA está protegido por un nonce de WordPress de un solo uso, vinculado a la instancia específica del desafío.
+También se puede activar un bloqueo de acceso por IP con número máximo de intentos y duración configurables. Los fallos del CAPTCHA de comentarios utilizan contadores separados y no alimentan el bloqueo de inicio de sesión.
 
-### Funcionalidades Generales
+Por defecto, los usuarios autenticados no reciben CAPTCHA en comentarios. El comportamiento puede modificarse mediante el filtro `sisc_show_for_logged_in_users_comments`.
 
-*   📝 **Protección Múltiple de Formularios:** Habilita el CAPTCHA y la protección contra fuerza bruta en los formularios de Comentarios, Inicio de Sesión (`wp-login.php`) y Registro.
-*   🖼️ **Fuentes de Imágenes Flexibles:**
-    *   **Imágenes Personalizadas:** Sube tus propias imágenes a la Biblioteca de Medios y organízalas usando la taxonomía dedicada "Medios -> Categorías CAPTCHA".
-    *   **Conjuntos Predefinidos:** Utiliza conjuntos de imágenes incorporados (como frutas, animales) para una configuración rápida y sencilla.
-*   ⚙️ **Panel de Ajustes Completo:** Configura fácilmente dónde aparece el CAPTCHA, la fuente de las imágenes y los umbrales de la protección contra fuerza bruta (intentos fallidos y duración del bloqueo).
-*   🌍 **Listo para Internacionalización:** Todas las cadenas de texto del plugin son traducibles.
+## Modelo de seguridad de 1.6.0
 
----
+### Desafíos opacos y de un solo uso
+
+- El navegador nunca recibe los nombres reales de los objetos, categorías, archivos ni rutas del servidor.
+- Las imágenes se sirven mediante un endpoint opaco ligado al desafío y con metadatos genéricos.
+- Cada desafío queda vinculado a una cookie anónima HttpOnly, al formulario y, cuando corresponde, al ID de la entrada.
+- La respuesta correcta se almacena como HMAC-SHA-256 con secreto del servidor; no se guarda en texto plano ni como un hash de contraseña enumerable.
+- El primer intento consume atómicamente el desafío, tanto si la respuesta es correcta como si es incorrecta.
+- Los desafíos caducan a los tres minutos y no admiten replay.
+- Se rechazan envíos demasiado rápidos y selecciones duplicadas, incompletas o con identificadores desconocidos.
+
+### Límites y protección contra fuerza bruta
+
+- Existen límites independientes para la generación de desafíos, la validación y la descarga de imágenes.
+- Cada límite combina controles por sesión y por IP para impedir el bypass mediante rotación de cookies.
+- Los fallos reiterados de comentarios producen un bloqueo efectivo con respuesta HTTP 429.
+- El bloqueo de inicio de sesión conserva contadores y duración independientes.
+
+### Proxies y dirección del cliente
+
+- `REMOTE_ADDR` es la fuente predeterminada y segura.
+- `CF-Connecting-IP`, `X-Forwarded-For` o `X-Real-IP` solo se aceptan cuando la conexión directa procede de un CIDR de proxy configurado explícitamente como confiable.
+- `X-Forwarded-For` se resuelve de derecha a izquierda para ignorar direcciones falsas antepuestas por el cliente.
+- Se rechazan valores múltiples en cabeceras que deben contener una sola IP.
+- Se rechazan CIDR globales inseguros como `0.0.0.0/0` y `::/0`.
+
+No actives una cabecera reenviada hasta haber introducido las redes reales que pueden conectar directamente con el servidor de origen.
+
+### Comentarios por REST y XML-RPC
+
+Cuando la protección de comentarios está activa, los comentarios anónimos mediante REST y XML-RPC se bloquean por defecto porque esas interfaces no muestran el CAPTCHA del navegador. Después de implementar una validación equivalente, un desarrollador puede modificar este comportamiento con:
+
+- `sisc_block_anonymous_rest_comments`
+- `sisc_block_xmlrpc_comments`
+
+### Imágenes personalizadas
+
+- Las categorías CAPTCHA de la biblioteca de medios solo pueden gestionarse o asignarse con `manage_options`.
+- La taxonomía no se expone mediante REST ni consultas públicas.
+- Se verifica la firma y el MIME real del archivo antes de decodificarlo.
+- Se limitan el tamaño del archivo, las dimensiones y el total de píxeles.
+- Se admiten JPEG, PNG, GIF, WebP y AVIF.
+- SVG se excluye deliberadamente.
+
+## Imágenes y experiencia de uso
+
+El paquete incluye 40 ilustraciones semirrealistas creadas individualmente con un modelo generativo y normalizadas a PNG opaco de 256 × 256 píxeles, sin textos, logotipos ni marcas de agua:
+
+- 10 animales.
+- 10 frutas.
+- 10 objetos.
+- 10 vehículos.
+
+Cada desafío elige una categoría, muestra 9 candidatas distintas en una cuadrícula 3 × 3 y solicita una secuencia ordenada de 4. La décima imagen permite variar las candidatas entre desafíos.
+
+La interfaz incluye navegación mediante teclado, estados de foco visibles, indicador numérico del orden, botón de reinicio, mensajes mediante `aria-live` e instrucciones accesibles.
+
+Cuando PHP GD está disponible se aplican pequeñas transformaciones deterministas por desafío. Sin GD, el flujo codificado se modifica de forma segura sin cambiar el contenido visible, evitando que el hash estático del archivo identifique directamente la respuesta.
+
+## Idiomas
+
+El CAPTCHA sigue automáticamente el idioma activo de WordPress:
+
+- Inglés como idioma fuente y de reserva.
+- Español.
+- Alemán.
+- Francés.
+
+Los catálogos incluidos traducen la pregunta, los 40 nombres de imágenes, las instrucciones, la accesibilidad, los estados dinámicos de JavaScript, los errores y la página de ajustes. Las variantes regionales sin catálogo exacto reutilizan la traducción base; por ejemplo, `es_MX`, `de_AT` y `fr_CA`.
+
+Las categorías predefinidas se traducen automáticamente. En categorías personalizadas se utilizan los títulos de los adjuntos de la biblioteca de medios, por lo que el propietario debe escribirlos en el idioma que quiera mostrar.
+
+## Requisitos
+
+- WordPress 5.8 o superior.
+- PHP 7.4 o superior.
+- JavaScript habilitado en el navegador.
+- PHP GD opcional.
+- Cookies habilitadas para crear la sesión anónima del CAPTCHA.
+- Al menos 9 imágenes válidas por categoría personalizada.
 
 ## Instalación
 
-1.  **Descarga:** Descarga el archivo `.zip` de la última versión (`1.5.0` o superior) desde la [página de Releases](https://github.com/Soyunomas/Secure-Image-Sequence-CAPTCHA/releases).
-2.  **Admin de WordPress:**
-    *   En tu panel de administración, ve a `Plugins` > `Añadir nuevo`.
-    *   Haz clic en `Subir plugin`.
-    *   Selecciona el archivo ZIP descargado y haz clic en `Instalar ahora`.
-    *   Activa el plugin.
-3.  **FTP:**
-    *   Descomprime el archivo `.zip`.
-    *   Sube la carpeta `secure-image-sequence-captcha` al directorio `/wp-content/plugins/` en tu servidor.
-    *   Activa el plugin a través del menú `Plugins` en WordPress.
+1. Realiza una copia de seguridad del sitio.
+2. Abre **Plugins → Añadir nuevo → Subir plugin**.
+3. Selecciona el archivo ZIP e instala o sustituye la versión existente.
+4. Activa el plugin.
+5. Abre **Ajustes → Image Sequence CAPTCHA**.
+6. Activa comentarios, inicio de sesión y/o registro.
+7. Revisa la fuente de imágenes y el bloqueo de acceso.
+8. Conserva `REMOTE_ADDR` salvo que el origen esté protegido por un proxy o CDN cuyas redes conozcas con precisión.
 
-### Mejores Prácticas de Seguridad
-Para una seguridad óptima, recomendamos establecer los permisos de archivos de tu instalación de WordPress según la [guía oficial de Hardening WordPress](https://wordpress.org/support/article/hardening-wordpress/). Los directorios deben ser `755` y los archivos `.php` `644`.
+## Actualización desde 1.5.0
 
----
+- Se conservan las opciones existentes de formularios y bloqueo.
+- Las configuraciones antiguas de cabeceras IP se restablecen al modo seguro hasta configurar CIDR confiables.
+- Los desafíos pendientes de versiones anteriores quedan invalidados por el nuevo prefijo y protocolo.
+- La solución deja de utilizar `wp_hash` y pasa a HMAC-SHA-256 con secreto del servidor.
+- El conjunto actual contiene 40 imágenes y el mínimo de una categoría personalizada pasa a 9.
 
-## Configuración y Uso
+Después de actualizar, revisa especialmente la configuración del proxy y prueba cada formulario protegido en una ventana privada.
 
-1.  Ve a `Ajustes` > `Image Sequence CAPTCHA` en tu panel de administración.
-2.  **Habilitar CAPTCHA:** Marca las casillas para los formularios que deseas proteger.
-3.  **Configurar Login Lockdown:**
-    *   Marca "Enable Lockdown" para activar la protección contra fuerza bruta (¡altamente recomendado!).
-    *   Define el "Umbral de Intentos Fallidos" (cuántos intentos antes de bloquear una IP).
-    *   Establece la "Duración del Bloqueo" en minutos.
-    *   Selecciona la "Fuente de IP del Cliente". Utiliza la herramienta de diagnóstico para elegir la opción correcta para tu servidor, especialmente si usas Cloudflare u otro proxy.
-4.  **Seleccionar Fuente de Imágenes:** Elige entre usar tus propias imágenes personalizadas o los conjuntos predefinidos.
-5.  Haz clic en `Guardar cambios`.
+## Configuración de imágenes personalizadas
 
----
+1. Sube las imágenes a la biblioteca de medios.
+2. Crea una categoría CAPTCHA desde la interfaz de medios.
+3. Asigna al menos 9 imágenes ráster distintas a esa categoría.
+4. Utiliza títulos claros y únicos: esos títulos forman el texto de la pregunta.
+5. Selecciona **Media Library CAPTCHA categories** como fuente de imágenes.
 
-## Preguntas Frecuentes (FAQ)
+Si ninguna categoría personalizada contiene suficientes imágenes válidas, el plugin utiliza de forma segura los conjuntos incluidos.
 
-### ¿Cómo uso mis propias imágenes (Imágenes Personalizadas)?
+## Filtros para desarrolladores
 
-1.  Ve a `Medios` > `Biblioteca` y sube tus imágenes. Usa títulos descriptivos (ej., "Manzana", "Plátano", "Coche").
-2.  Ve a `Medios` > `Categorías CAPTCHA` y crea una o más categorías (ej., "Frutas", "Vehículos").
-3.  Vuelve a `Medios` > `Biblioteca` (se recomienda la vista de lista) y asigna tus imágenes a la Categoría CAPTCHA apropiada.
-4.  Asegúrate de que cada categoría que quieras usar tenga **al menos 6 imágenes**.
-5.  Ve a `Ajustes` > `Image Sequence CAPTCHA` y selecciona `Imágenes Personalizadas`.
+- `sisc_show_for_logged_in_users_comments`: muestra el CAPTCHA de comentarios a usuarios autenticados.
+- `sisc_block_anonymous_rest_comments`: controla el bloqueo de comentarios REST anónimos.
+- `sisc_block_xmlrpc_comments`: controla la retirada de `wp.newComment` en XML-RPC.
+- `sisc_client_ip`: permite revisar la IP ya resuelta; debe utilizarse con extremo cuidado para no debilitar la validación de proxies.
 
-### ¿Cuántas imágenes necesito por categoría o conjunto?
+## Pruebas incluidas
 
-Se requiere un mínimo de **6 imágenes** por categoría o conjunto. Esto permite al plugin seleccionar 3 imágenes para la secuencia correcta y 3 imágenes distractoras para cada desafío.
+Desde el directorio del plugin:
 
----
+```bash
+php tests/test-security.php
+php tests/test-challenge.php
+php tests/test-plugin-smoke.php
+python3 tests/test-static.py
+node --check assets/js/sisc-captcha.js
+```
 
-## Capturas de Pantalla
+Las pruebas cubren HMAC, replay, consumo de un solo intento, límites por IP, rotación de cookies, resolución de proxies, CIDR, endpoint opaco, imágenes, internacionalización, saneamiento de ajustes y arranque del plugin. Los scripts PHP solo se ejecutan bajo CLI/phpdbg y responden con 403 si se solicitan por HTTP.
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center">
-      <b>Ejemplo de protección CAPTCHA en login</b><br>
-      <img src="images/screenshot-1.png" alt="CAPTCHA en login" width="400">
-    </td>
-    <td align="center">
-      <b>CAPTCHA en comentarios</b><br>
-      <img src="images/screenshot-2.png" alt="CAPTCHA en comentarios" width="400">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Captura de pantalla de configuración</b><br>
-      <img src="images/screenshot-3.png" alt="Captura de pantalla de configuración" width="400">
-    </td>
-    <td align="center">
-      <b>Gestión de Categorías CAPTCHA</b><br>
-      <img src="images/screenshot-4.png" alt="Pantalla de administración para las categorías de imágenes del CAPTCHA" width="400">
-    </td>
-  </tr>
-</table>
-</div>
+El informe está disponible en [`docs/TEST-REPORT.md`](docs/TEST-REPORT.md).
 
----
+## Limitaciones
 
-## Contribuciones y Seguridad
+Un CAPTCHA visual no es invulnerable a sistemas avanzados de visión artificial. La versión 1.6.0 elimina los bypass triviales mediante HTML, el replay y la enumeración práctica del mismo desafío, pero en sitios de alto riesgo debe combinarse con WordPress y PHP actualizados, moderación, reputación o antispam, límites del servidor y, cuando proceda, un WAF.
 
-¡Las contribuciones son bienvenidas! Si tienes una solicitud de función, por favor abre un [issue](https://github.com/Soyunomas/Secure-Image-Sequence-CAPTCHA/issues). Para contribuir con código, por favor abre un [pull request](https://github.com/Soyunomas/Secure-Image-Sequence-CAPTCHA/pulls).
+## Historial y licencia
 
----
+Consulta [`CHANGELOG.md`](CHANGELOG.md) para el historial completo de las versiones 1.6.0 y 1.5.0.
 
-## Changelog (Historial de Cambios)
-
-### 1.5.0 (Actual y Recomendada)
-*   **CARACTERÍSTICA DE SEGURIDAD MAYOR:** Reintroducida y mejorada la funcionalidad de **Login Lockdown** para proporcionar una protección robusta contra ataques de fuerza bruta.
-*   **FORTALECIMIENTO DE SEGURIDAD:** La lógica de detección de IP ha sido reescrita para prevenir el bypass del bloqueo mediante la falsificación de cabeceras HTTP (IP Spoofing), garantizando la protección detrás de proxies y CDNs.
-*   **FORTALECIMIENTO DE SEGURIDAD:** Las soluciones del CAPTCHA ahora se almacenan como hashes en la base de datos (`wp_hash`), eliminando el almacenamiento de la respuesta correcta en texto plano.
-*   **CORRECCIÓN DE SEGURIDAD:** Corregida una vulnerabilidad de fuga de información (Information Disclosure) que exponía públicamente los nombres de las categorías del CAPTCHA a través de la API REST. El endpoint ha sido deshabilitado por defecto.
-*   **MEJORA DE UX:** Añadida una herramienta de diagnóstico de IP en la página de ajustes para ayudar a los administradores a seleccionar la fuente de IP correcta para su entorno.
-*   **MEJORA:** Añadida una rutina de limpieza completa en la desinstalación para eliminar los términos de la taxonomía y no dejar datos huérfanos.
-*   **MEJORA:** Añadidos archivos `index.php` en todos los directorios para prevenir el listado de directorios en servidores mal configurados.
-
-### 1.4.0
-*   **Corrección de Estabilidad:** Solucionado un fallo que podía bloquear a los administradores fuera de su propio sitio si una categoría de imágenes personalizada no tenía el número mínimo de imágenes requerido.
-*   **Implementado Mecanismo "Fail-Safe":** Si el CAPTCHA no se puede generar por un error de configuración (ej., no hay ninguna categoría válida), el plugin ahora permitirá que los formularios (inicio de sesión, registro) se envíen, previniendo el bloqueo del sitio y priorizando el acceso del administrador.
-*   **Mejora de UX (Avisos Inteligentes):** El plugin ahora muestra avisos contextuales en la página de Ajustes: un error (rojo) si el CAPTCHA está inactivo por falta de imágenes, y una advertencia (amarillo) si algunas categorías están mal configuradas y están siendo ignoradas.
-*   **Mejora de UX (Guía Contextual):** Añadido un aviso informativo en la página "Medios -> Categorías CAPTCHA" para recordar al administrador el requisito mínimo de 6 imágenes.
-*   **Refactorización de la Lógica de Generación:** La selección de imágenes personalizadas ahora filtra proactivamente las categorías inválidas, asegurando que el CAPTCHA siempre use un conjunto de imágenes válido si existe alguno, mejorando la robustez general.
-
-### 1.3.2
-*   Optimización: Estandarizado el tamaño de las imágenes predefinidas incluidas a 75x75px para consistencia y rendimiento.
-*   Mejora: Añadida nota en el readme sobre el tamaño máximo de visualización de 100x100px.
-
-### 1.3.1
-*   Corrección: Mostrar correctamente el número de imágenes asociadas en la columna "Image Count" en la pantalla de admin de Categorías CAPTCHA.
-*   Ajuste: Refinamientos menores de código.
-
-### 1.3.0
-*   Característica: Añadido soporte CAPTCHA para el formulario de Inicio de Sesión de WordPress.
-*   Característica: Añadido soporte CAPTCHA para el formulario de Registro de WordPress.
-*   Corrección: Implementada solución alternativa de redirección/transitorio para posible error fatal en fallo de envío de comentarios.
-*   Mejora: Lógica de carga de assets mejorada para frontend y pantallas de login/registro.
-*   Mejora: Añadidas clases CSS de contexto (`.sisc-context-*`) al contenedor CAPTCHA.
-
-### 1.2.1
-*   Corrección: Ajustado manejo de CSS usando `wp_add_inline_style` para dimensiones de imagen flexibles.
-*   Actualización: Cambiada dimensión máxima de imagen por defecto a 75px mediante constante.
-
-### 1.2.0
-*   Característica: Añadida opción para usar Conjuntos de Imágenes Predefinidos incluidos con el plugin (estructura `images/setname/`).
-*   Característica: Añadido ajuste "Fuente de Imágenes" (Personalizada vs. Predefinida).
-*   Mejora: Lógica mejorada para encontrar conjuntos de imágenes predefinidos.
-*   Mejora: Añadido soporte para imágenes `.webp` en conjuntos predefinidos.
-*   Corrección: Movido CSS inline a archivo separado y encolado correctamente.
-
-### 1.1.0
-*   Versión inicial estable candidata con protección para formulario de Comentarios.
-*   Implementada generación segura de CAPTCHA (IDs temporales, nonces, transitorios).
-*   Añadida página de Ajustes y Taxonomía Personalizada.
-
----
-
-## Licencia
-
-GPL v2 or later
-
----
+Licencia GPL v2 o posterior.

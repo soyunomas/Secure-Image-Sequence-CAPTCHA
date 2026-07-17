@@ -1,0 +1,329 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Secure Image Sequence CAPTCHA 1.6.0\n"
+"PO-Revision-Date: 2026-07-17 00:00+0000\n"
+"Last-Translator: Secure Image Sequence CAPTCHA\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d selected."
+msgstr "%1$d von %2$d ausgewählt."
+
+msgid "A proxy header is ignored unless REMOTE_ADDR matches a trusted CIDR below."
+msgstr "Ein Proxy-Header wird ignoriert, sofern REMOTE_ADDR nicht mit einer unten aufgeführten vertrauenswürdigen CIDR übereinstimmt."
+
+msgid "A secure CAPTCHA session could not be created. Enable cookies and reload."
+msgstr "Es konnte keine sichere CAPTCHA-Sitzung erstellt werden. Aktiviere Cookies und lade die Seite neu."
+
+msgid "Add CAPTCHA Category"
+msgstr "CAPTCHA-Kategorie hinzufügen"
+
+msgid "Anonymous REST comments are disabled while CAPTCHA protection is active."
+msgstr "Anonyme REST-Kommentare sind deaktiviert, solange der CAPTCHA-Schutz aktiv ist."
+
+msgid "Attempts"
+msgstr "Versuche"
+
+msgid "Automated submission detected."
+msgstr "Automatisierte Übermittlung erkannt."
+
+msgid "Block minutes"
+msgstr "Sperrdauer in Minuten"
+
+msgid "Bundled image sets"
+msgstr "Mitgelieferte Bildgruppen"
+
+msgid "CAPTCHA Categories"
+msgstr "CAPTCHA-Kategorien"
+
+msgid "CAPTCHA Category"
+msgstr "CAPTCHA-Kategorie"
+
+msgid "CAPTCHA error:"
+msgstr "CAPTCHA-Fehler:"
+
+msgid "CAPTCHA image choices"
+msgstr "CAPTCHA-Bildauswahl"
+
+msgid "CAPTCHA option %d"
+msgstr "CAPTCHA-Option %d"
+
+msgid "CAPTCHA security token verification failed."
+msgstr "Die Überprüfung des CAPTCHA-Sicherheitstokens ist fehlgeschlagen."
+
+msgid "CAPTCHA validation failed:"
+msgstr "CAPTCHA-Validierung fehlgeschlagen:"
+
+msgid "Choose each image once. The numbered badge shows your selected order."
+msgstr "Wähle jedes Bild nur einmal aus. Die nummerierte Markierung zeigt die gewählte Reihenfolge."
+
+msgid "Comment CAPTCHA failures never feed this login counter."
+msgstr "Fehler beim Kommentar-CAPTCHA werden diesem Anmeldezähler niemals hinzugefügt."
+
+msgid "Comment blocked"
+msgstr "Kommentar blockiert"
+
+msgid "Comments"
+msgstr "Kommentare"
+
+msgid "Custom CAPTCHA categories require more valid images."
+msgstr "Benutzerdefinierte CAPTCHA-Kategorien benötigen mehr gültige Bilder."
+
+msgid "Custom categories need at least %d valid images. If unavailable, bundled sets are used securely."
+msgstr "Benutzerdefinierte Kategorien benötigen mindestens %d gültige Bilder. Sind diese nicht verfügbar, werden die mitgelieferten Gruppen sicher verwendet."
+
+msgid "Each image can only be selected once."
+msgstr "Jedes Bild kann nur einmal ausgewählt werden."
+
+msgid "Edit CAPTCHA Category"
+msgstr "CAPTCHA-Kategorie bearbeiten"
+
+msgid "Enable IP-based login lockdown"
+msgstr "IP-basierte Anmeldesperre aktivieren"
+
+msgid "Enter only networks operated by your reverse proxy or CDN. Never enter 0.0.0.0/0 or ::/0."
+msgstr "Gib nur Netzwerke ein, die von deinem Reverse-Proxy oder CDN betrieben werden. Gib niemals 0.0.0.0/0 oder ::/0 ein."
+
+msgid "Image Sequence CAPTCHA"
+msgstr "Bildsequenz-CAPTCHA"
+
+msgid "Image source"
+msgstr "Bildquelle"
+
+msgid "Incorrect image sequence. Reload the page for a new challenge."
+msgstr "Falsche Bildreihenfolge. Lade die Seite neu, um eine neue Aufgabe zu erhalten."
+
+msgid "Invalid CAPTCHA challenge."
+msgstr "Ungültige CAPTCHA-Aufgabe."
+
+msgid "Invalid CAPTCHA context."
+msgstr "Ungültiger CAPTCHA-Kontext."
+
+msgid "JavaScript is required to solve this CAPTCHA."
+msgstr "Zum Lösen dieses CAPTCHAs ist JavaScript erforderlich."
+
+msgid "Leave this field empty"
+msgstr "Dieses Feld leer lassen"
+
+msgid "Login lockdown"
+msgstr "Anmeldesperre"
+
+msgid "Login"
+msgstr "Anmeldung"
+
+msgid "Media Library CAPTCHA categories"
+msgstr "CAPTCHA-Kategorien der Mediathek"
+
+msgid "No valid custom CAPTCHA category exists."
+msgstr "Es ist keine gültige benutzerdefinierte CAPTCHA-Kategorie vorhanden."
+
+msgid "No valid predefined image set is available."
+msgstr "Es ist keine gültige vordefinierte Bildgruppe verfügbar."
+
+msgid "Protected forms"
+msgstr "Geschützte Formulare"
+
+msgid "Registration"
+msgstr "Registrierung"
+
+msgid "Reset selection"
+msgstr "Auswahl zurücksetzen"
+
+msgid "Secure Image CAPTCHA"
+msgstr "Sicheres Bild-CAPTCHA"
+
+msgid "Secure Image Sequence CAPTCHA"
+msgstr "Sicheres Bildsequenz-CAPTCHA"
+
+msgid "Secure random generation failed."
+msgstr "Die sichere Zufallsgenerierung ist fehlgeschlagen."
+
+msgid "Select the required number of images."
+msgstr "Wähle die erforderliche Anzahl von Bildern aus."
+
+msgid "Select these images in order: %s"
+msgstr "Wähle diese Bilder in der angegebenen Reihenfolge aus: %s"
+
+msgid "Selection complete."
+msgstr "Auswahl abgeschlossen."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "The CAPTCHA expired. Reload the page and try again."
+msgstr "Das CAPTCHA ist abgelaufen. Lade die Seite neu und versuche es erneut."
+
+msgid "The CAPTCHA selection contains an unknown image."
+msgstr "Die CAPTCHA-Auswahl enthält ein unbekanntes Bild."
+
+msgid "The CAPTCHA session does not match."
+msgstr "Die CAPTCHA-Sitzung stimmt nicht überein."
+
+msgid "The CAPTCHA was created for another form."
+msgstr "Das CAPTCHA wurde für ein anderes Formular erstellt."
+
+msgid "The form was submitted too quickly. Reload and try again."
+msgstr "Das Formular wurde zu schnell abgeschickt. Lade die Seite neu und versuche es erneut."
+
+msgid "The predefined image manifest is invalid."
+msgstr "Das vordefinierte Bildmanifest ist ungültig."
+
+msgid "The predefined image manifest is missing."
+msgstr "Das vordefinierte Bildmanifest fehlt."
+
+msgid "There are not enough valid CAPTCHA images."
+msgstr "Es sind nicht genügend gültige CAPTCHA-Bilder vorhanden."
+
+msgid "This CAPTCHA has already been used."
+msgstr "Dieses CAPTCHA wurde bereits verwendet."
+
+msgid "This IP is temporarily blocked."
+msgstr "Diese IP-Adresse ist vorübergehend gesperrt."
+
+msgid "Too many CAPTCHA attempts. Please wait."
+msgstr "Zu viele CAPTCHA-Versuche. Bitte warte."
+
+msgid "Too many CAPTCHA requests. Please wait and reload."
+msgstr "Zu viele CAPTCHA-Anfragen. Bitte warte und lade die Seite neu."
+
+msgid "Too many failed CAPTCHA attempts. Please wait and try again."
+msgstr "Zu viele fehlgeschlagene CAPTCHA-Versuche. Bitte warte und versuche es erneut."
+
+msgid "Too many failed login attempts. Try again later."
+msgstr "Zu viele fehlgeschlagene Anmeldeversuche. Versuche es später erneut."
+
+msgid "Too many failed login attempts. Your IP is temporarily blocked."
+msgstr "Zu viele fehlgeschlagene Anmeldeversuche. Deine IP-Adresse ist vorübergehend gesperrt."
+
+msgid "Trusted proxy CIDRs"
+msgstr "Vertrauenswürdige Proxy-CIDRs"
+
+msgid "Trusted proxy header"
+msgstr "Vertrauenswürdiger Proxy-Header"
+
+msgid "Version 1.6 uses one-time challenges, opaque image endpoints, trusted-proxy validation and separate login/comment controls."
+msgstr "Version 1.6 verwendet einmalige Aufgaben, undurchsichtige Bildendpunkte, die Validierung vertrauenswürdiger Proxys sowie getrennte Kontrollen für Anmeldungen und Kommentare."
+
+msgid "alarm clock"
+msgstr "Wecker"
+
+msgid "apple"
+msgstr "Apfel"
+
+msgid "backpack"
+msgstr "Rucksack"
+
+msgid "banana"
+msgstr "Banane"
+
+msgid "bear"
+msgstr "Bär"
+
+msgid "bicycle"
+msgstr "Fahrrad"
+
+msgid "book"
+msgstr "Buch"
+
+msgid "bus"
+msgstr "Bus"
+
+msgid "camera"
+msgstr "Kamera"
+
+msgid "car"
+msgstr "Auto"
+
+msgid "cat"
+msgstr "Katze"
+
+msgid "cherry"
+msgstr "Kirsche"
+
+msgid "cup"
+msgstr "Tasse"
+
+msgid "desk lamp"
+msgstr "Schreibtischlampe"
+
+msgid "dog"
+msgstr "Hund"
+
+msgid "elephant"
+msgstr "Elefant"
+
+msgid "fire truck"
+msgstr "Feuerwehrauto"
+
+msgid "fox"
+msgstr "Fuchs"
+
+msgid "grapes"
+msgstr "Weintrauben"
+
+msgid "headphones"
+msgstr "Kopfhörer"
+
+msgid "helicopter"
+msgstr "Hubschrauber"
+
+msgid "keys"
+msgstr "Schlüssel"
+
+msgid "kiwi"
+msgstr "Kiwi"
+
+msgid "lion"
+msgstr "Löwe"
+
+msgid "motorcycle"
+msgstr "Motorrad"
+
+msgid "orange"
+msgstr "Orange"
+
+msgid "owl"
+msgstr "Eule"
+
+msgid "pear"
+msgstr "Birne"
+
+msgid "pineapple"
+msgstr "Ananas"
+
+msgid "police car"
+msgstr "Polizeiauto"
+
+msgid "rabbit"
+msgstr "Kaninchen"
+
+msgid "scissors"
+msgstr "Schere"
+
+msgid "sports car"
+msgstr "Sportwagen"
+
+msgid "strawberry"
+msgstr "Erdbeere"
+
+msgid "tractor"
+msgstr "Traktor"
+
+msgid "turtle"
+msgstr "Schildkröte"
+
+msgid "umbrella"
+msgstr "Regenschirm"
+
+msgid "van"
+msgstr "Lieferwagen"
+
+msgid "watermelon"
+msgstr "Wassermelone"
+
+msgid "zebra"
+msgstr "Zebra"

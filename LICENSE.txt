@@ -1,0 +1,5 @@
+Secure Image Sequence CAPTCHA is free software licensed under the GNU General Public License, version 2 or any later version.
+
+You may redistribute and/or modify it under the terms published by the Free Software Foundation. This software is provided without warranty; without even the implied warranty of merchantability or fitness for a particular purpose.
+
+Full license text: https://www.gnu.org/licenses/gpl-2.0.html
